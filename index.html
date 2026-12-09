@@ -2,131 +2,341 @@
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BigShow Play - Win Coins, Get Airtime</title>
+<title>BigShow Time Arena - Play. Win. Rule.</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:'Inter',sans-serif}
 body{margin:0;background:#070B14;color:#fff}
 .top{background:linear-gradient(90deg,#0EA5E9,#22C55E);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.top b{font-size:19px;letter-spacing:.5px}
-.top span{background:rgba(0,0,0,.25);padding:6px 12px;border-radius:20px;font-weight:800}
+.top b{font-size:16px}
+.top span{background:rgba(0,0,0,.25);padding:6px 10px;border-radius:20px;font-weight:800;font-size:12px}
 .hero{margin:16px;background:linear-gradient(135deg,#111827,#1E3A8A,#065F46);border-radius:20px;padding:20px}
 .hero h1{margin:0;font-size:26px;line-height:1.1}
-.hero p{color:#CBD5E1;margin:8px 0 16px}
+.hero p{color:#CBD5E1}
 .pill{display:inline-block;background:#FACC15;color:#000;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px}
 .card{margin:0 16px 14px;background:#111827;border:1px solid #1F2937;border-radius:18px;padding:16px}
 .row{display:flex;gap:10px}
 .stat{flex:1;background:#1F2937;border-radius:14px;padding:12px;text-align:center}
 .stat small{color:#94A3B8}
-.stat b{font-size:20px}
+.stat b{font-size:17px}
 .btn{width:100%;padding:15px;border:none;border-radius:14px;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px}
-.green{background:#22C55E;color:#000}
-.blue{background:#3B82F6;color:#fff}
-.gold{background:#FACC15;color:#000}
-.dark{background:#1F2937;color:#fff;border:1px solid #374151}
-.opt{width:100%;padding:13px;margin:7px 0;background:#1F2937;color:#fff;border:1px solid #374151;border-radius:12px;text-align:left;font-size:15px}
+.green{background:#22C55E;color:#000} .blue{background:#3B82F6;color:#fff} .gold{background:#FACC15;color:#000} .dark{background:#1F2937;color:#fff;border:1px solid #374151} .purple{background:#A855F7;color:#fff}
 .hidden{display:none}
 .badge{font-size:11px;background:#22C55E;color:#000;padding:4px 8px;border-radius:20px;font-weight:800}
 .footer{text-align:center;color:#64748B;font-size:12px;padding:10px 20px 30px}
-.goal{font-size:55px;text-align:center;margin:5px}
-input{width:100%;padding:13px;border-radius:12px;border:1px solid #374151;background:#0B1220;color:#fff}
+.goal{font-size:55px;text-align:center}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #374151;background:#0B1220;color:#fff;margin-top:8px}
+.streak{background:#FACC15;color:#000;padding:8px;border-radius:10px;font-weight:800;text-align:center;margin-top:10px}
+.auth{max-width:420px;margin:30px auto;padding:20px}
+.logoBig{text-align:center;font-size:28px;font-weight:800}
+.aiBox{background:#0B1220;border:1px solid #A855F7;padding:10px;border-radius:12px;text-align:center;margin-top:10px;font-size:13px}
+.leaderRow{display:flex;justify-content:space-between;align-items:center;background:#1F2937;padding:12px;border-radius:12px;margin:6px 0}
+.leaderRow.first{background:linear-gradient(90deg,#FACC15,#F97316);color:#000}
+.leaderRow.second{background:#374151}
 </style>
 </head>
 <body>
 
-<div class="top"><b>⚽ BIGSHOW<span style="color:#FACC15">PLAY</span></b><span>💰 <span id="coinsTop">50</span> Coins</span></div>
+<div id="auth" class="card auth">
+  <div class="logoBig">⚽ BIGSHOW<br><span style="color:#FACC15">TIME ARENA</span></div>
+  <p style="text-align:center;color:#94A3B8">Play vs Smart AI. Win Diamonds. Get Airtime.<br>Your Time To Shine.</p>
+  <input id="authName" placeholder="Your Name">
+  <input id="authPhone" placeholder="Phone number e.g 0803...">
+  <input id="authPass" type="password" placeholder="Create 4-digit PIN">
+  <button class="btn green" onclick="signup()">CREATE ACCOUNT • GET 15 💎 WELCOME</button>
+  <button class="btn blue" onclick="login()">LOGIN TO MY ACCOUNT</button>
+  <p id="authMsg" style="text-align:center"></p>
+  <p style="font-size:12px;color:#64748B;text-align:center">18+ Only • Play Responsibly<br>New users get 15 💎 • Smart AI • Leaderboard</p>
+</div>
 
-<!-- HOME -->
+<div id="app" class="hidden">
+<div class="top"><b>⚽ BIGSHOW <span style="color:#FACC15">TIME ARENA</span></b><span>💎 <span id="dTop">15</span> | 🖤 <span id="bTop">0</span></span></div>
+<p style="text-align:center">Welcome, <b id="userName">Player</b> • <span onclick="logout()" style="color:#FACC15;text-decoration:underline;cursor:pointer">Logout</span></p>
+
 <div id="home">
   <div class="hero">
-    <span class="pill">🔥 LIVE • TRUSTED • FAST PAYOUT</span>
-    <h1>Play. Win Coins.<br>Get Airtime / Data.</h1>
-    <p>Play quiz or penalty, win coins and convert to real airtime for yourself.</p>
+    <span class="pill">🔥 YOUR TIME TO SHINE • SMART AI • LEADERBOARD</span>
+    <h1>Play. Win Diamonds.<br>Beat The Smart AI.</h1>
+    <p>Top player go be champion. Everybody go see your name.</p>
     <div class="row">
-      <div class="stat"><small>Your Balance</small><br><b>💰 <span id="coins">50</span></b><br><small>Coins</small></div>
-      <div class="stat"><small>To Claim</small><br><b>100</b><br><small>= ₦500 Airtime</small></div>
-      <div class="stat"><small>Entry</small><br><b>5</b><br><small>Coins / Game</small></div>
+      <div class="stat"><small>Diamonds</small><br><b>💎 <span id="diamonds">15</span></b></div>
+      <div class="stat"><small>Black Diamond</small><br><b>🖤 <span id="black">0</span></b><br><small>= ₦5,000</small></div>
+      <div class="stat"><small>My Rank</small><br><b>#<span id="myRank">-</span></b><br><small>Top 10</small></div>
     </div>
+    <button class="btn gold" onclick="show('leaderboard')">🏆 VIEW LEADERBOARD - Who Be Champion?</button>
   </div>
 
   <div class="card">
-    <b>🎮 Choose Your Game</b>
-    <button class="btn green" onclick="show('quiz')">🧠 PLAY FOOTBALL QUIZ • 5 Coins</button>
-    <button class="btn blue" onclick="show('penalty')">⚽ PLAY PENALTY SHOOTOUT • 5 Coins</button>
-    <button class="btn gold" onclick="show('reward')">🎁 REWARD CENTER • Claim Airtime</button>
+    <b>🎮 Choose Your Arena Game</b>
+    <p style="color:#94A3B8;font-size:13px">Play = 5 Diamonds | Win = 6 Diamonds | Lose = -5 Diamonds</p>
+    <button class="btn blue" onclick="show('penalty')">⚽ A - PENALTY vs SMART AI KEEPER</button>
+    <button class="btn green" onclick="show('spin')">🎡 B - SPIN vs SMART AI</button>
+    <button class="btn purple" onclick="show('reaction')">⚡ C - REACTION TAP vs AI</button>
+    <button class="btn gold" onclick="show('reward')">🎁 REWARD CENTER</button>
+    <button class="btn dark" onclick="show('leaderboard')">🏆 LEADERBOARD</button>
   </div>
 
   <div class="card">
-    <b>💳 Top Up Coins</b><br><small style="color:#94A3B8">Secure payment • Instant credit</small>
-    <div class="row" style="margin-top:10px">
-      <button class="btn dark" onclick="buyCoins(10)">10 Coins<br>₦100</button>
-      <button class="btn dark" onclick="buyCoins(50)">50 Coins<br>₦450</button>
-      <button class="btn dark" onclick="buyCoins(110)">110 Coins<br>₦900</button>
+    <b>💎 Buy Diamonds - Bank Transfer</b>
+    <p style="color:#94A3B8;font-size:13px">Transfer to this account, then click "I Don Send"</p>
+    <div style="background:#0B1220;border:1px dashed #FACC15;padding:12px;border-radius:12px;text-align:center">
+      <b>OPay - OPARA EMMANUEL ONYEMAECHI</b><br>
+      <b style="font-size:24px;color:#FACC15;letter-spacing:1px">810 372 8199</b><br>
+      <small style="color:#94A3B8">Copy number, transfer, come back click I Don Send</small><br>
+      <button class="btn dark" onclick="navigator.clipboard.writeText('8103728199');alert('Account number copied!')">📋 COPY NUMBER</button>
     </div>
+    <button class="btn dark" onclick="manualPay(400,20)">20 💎 - ₦400 • I Don Send</button>
+    <button class="btn dark" onclick="manualPay(900,50)">50 💎 - ₦900 • I Don Send</button>
+    <button class="btn dark" onclick="manualPay(1800,110)">110 💎 - ₦1,800 • I Don Send</button>
+  </div>
+
+  <div class="card">
+    <b>🔐 Admin Only - BigShow</b>
+    <input id="adminCode" placeholder="Enter Admin Code">
+    <button class="btn gold" onclick="adminApprove()">APPROVE PENDING DIAMONDS</button>
+    <p id="adminMsg"></p>
+  </div>
+
+  <div class="card">
+    <div class="streak">🏆 20 WINS IN A ROW IN ONE GAME = 1 🖤 BLACK DIAMOND = ₦5,000</div>
     <p style="font-size:12px;color:#94A3B8;text-align:center">18+ Only • Play Responsibly • Terms Apply</p>
   </div>
 </div>
 
-<!-- QUIZ -->
-<div id="quiz" class="card hidden">
-  <span class="badge">FOOTBALL QUIZ</span>
-  <h2 id="qText" style="margin:10px 0">Which country won World Cup 2022?</h2>
-  <button class="opt" onclick="answerQuiz(this,'Argentina')">A. Argentina</button>
-  <button class="opt" onclick="answerQuiz(this,'France')">B. France</button>
-  <button class="opt" onclick="answerQuiz(this,'Brazil')">C. Brazil</button>
-  <button class="opt" onclick="answerQuiz(this,'Morocco')">D. Morocco</button>
-  <p id="qResult"></p>
+<div id="leaderboard" class="card hidden">
+  <span class="badge">🏆 LEADERBOARD - TOP CHAMPIONS</span>
+  <h2 style="text-align:center">Who Be Champion?</h2>
+  <p style="text-align:center;color:#94A3B8">Ranking by Black Diamonds first, then Diamonds, then Wins</p>
+  <div id="leaderList"></div>
+  <div class="aiBox">Your Rank: <b>#<span id="myRank2">-</span></b> • Your Name: <b id="myName2"></b> • 💎 <span id="myD"></span> • 🖤 <span id="myB"></span> • Wins: <span id="myWins"></span></div>
   <button class="btn dark" onclick="show('home')">← Back Home</button>
 </div>
 
-<!-- PENALTY -->
 <div id="penalty" class="card hidden">
-  <span class="badge">PENALTY SHOOTOUT</span>
-  <h2 style="text-align:center">Beat The Keeper!</h2>
+  <span class="badge">GAME A - PENALTY vs SMART AI</span>
+  <h2 style="text-align:center">Beat The Smart AI Keeper!</h2>
   <div class="goal">🥅 🧤</div>
-  <p style="text-align:center;color:#94A3B8">Pick one side. If keeper no catch you, you score!</p>
-  <button class="btn blue" onclick="playPenalty('Left')">⬅ LEFT CORNER</button>
-  <button class="btn green" onclick="playPenalty('Center')">⬆ TOP CENTER</button>
-  <button class="btn blue" onclick="playPenalty('Right')">➡ RIGHT CORNER</button>
+  <div class="aiBox">🤖 AI Brain: <span id="aiThink">AI dey watch you... Play 3 times make e learn you</span></div>
+  <p style="text-align:center">Streak: 🔥 <span class="streakVal">0</span>/20</p>
+  <button class="btn blue" onclick="playGame('A','Left')">⬅ LEFT</button>
+  <button class="btn green" onclick="playGame('A','Center')">⬆ CENTER</button>
+  <button class="btn blue" onclick="playGame('A','Right')">➡ RIGHT</button>
   <p id="pResult" style="text-align:center"></p>
   <button class="btn dark" onclick="show('home')">← Back Home</button>
 </div>
 
-<!-- REWARD -->
-<div id="reward" class="card hidden">
-  <span class="badge">REWARD CENTER</span>
-  <h2>Claim Your Airtime</h2>
-  <p>Balance: <b>💰 <span id="coins2">50</span> Coins</b></p>
-  <p style="color:#94A3B8">100 Coins = ₦500 Airtime / 1GB Data<br>200 Coins = ₦1,000 Airtime / 2GB Data</p>
-  <input id="phone" placeholder="Enter your phone number e.g 0803...">
-  <select id="network" style="width:100%;padding:13px;border-radius:12px;background:#0B1220;color:#fff;margin-top:10px;border:1px solid #374151">
-    <option>MTN</option><option>Glo</option><option>Airtel</option><option>9mobile</option>
-  </select>
-  <button class="btn gold" onclick="claim(100)">CLAIM ₦500 AIRTIME • 100 Coins</button>
-  <button class="btn green" onclick="claim(200)">CLAIM 1GB DATA • 200 Coins</button>
-  <p id="claimResult"></p>
+<div id="spin" class="card hidden">
+  <span class="badge">GAME B - SPIN vs SMART AI</span>
+  <h2 style="text-align:center">Spin Higher Than AI!</h2>
+  <p style="text-align:center;font-size:40px">🎡</p>
+  <div class="aiBox">🤖 AI Level: <span id="aiSpin">AI dey adapt...</span></div>
+  <p style="text-align:center">Streak: 🔥 <span class="streakVal">0</span>/20</p>
+  <button class="btn green" onclick="playGame('B','spin')">🎡 SPIN NOW - 5 💎</button>
+  <p id="sResult" style="text-align:center"></p>
   <button class="btn dark" onclick="show('home')">← Back Home</button>
 </div>
 
-<div class="footer">© 2026 BigShowPlay • Made in Nigeria • Support: WhatsApp BigShow<br>Play responsibly. 18+ only.</div>
+<div id="reaction" class="card hidden">
+  <span class="badge">GAME C - REACTION vs AI</span>
+  <h2 style="text-align:center">Tap Fast!</h2>
+  <p style="text-align:center">Streak: 🔥 <span class="streakVal">0</span>/20</p>
+  <button class="btn gold" onclick="tapWin()">👆 TAP NOW!</button>
+  <button class="btn blue" onclick="startReaction()">▶ START - 5 💎</button>
+  <p id="rResult" style="text-align:center"></p>
+  <button class="btn dark" onclick="show('home')">← Back Home</button>
+</div>
+
+<div id="reward" class="card hidden">
+  <span class="badge">REWARD CENTER</span>
+  <h2>Claim Your Reward</h2>
+  <p>💎 <b><span id="d2">15</span></b> | 🖤 <b><span id="b2">0</span></b></p>
+  <p style="color:#94A3B8">100 💎 = ₦500 Airtime<br>1 🖤 = ₦5,000 Airtime / Data</p>
+  <input id="phone" placeholder="Phone number">
+  <select id="network"><option>MTN</option><option>Glo</option><option>Airtel</option><option>9mobile</option></select>
+  <button class="btn gold" onclick="claimDiamond()">CLAIM ₦500 • 100 💎</button>
+  <button class="btn purple" onclick="claimBlack()">CLAIM ₦5,000 • 1 🖤</button>
+  <p id="claimResult"></p>
+  <button class="btn dark" onclick="show('home')">← Back Home</button>
+</div>
+<div class="footer">© 2026 BigShow Time Arena • Made in Nigeria<br>Play responsibly. 18+ only.</div>
+</div>
 
 <script>
-let coins = parseInt(localStorage.getItem('bigshow_coins') || '50');
-let questions = [
-  {q:"Which country won World Cup 2022?", a:"Argentina", opts:["Argentina","France","Brazil","Morocco"]},
-  {q:"Who is the all-time top scorer in UCL?", a:"Cristiano Ronaldo", opts:["Messi","Cristiano Ronaldo","Benzema","Lewandowski"]},
-  {q:"Which club is called The Blues?", a:"Chelsea", opts:["Arsenal","Chelsea","Man City","Liverpool"]},
-  {q:"How many players play for one team on pitch?", a:"11", opts:["9","10","11","12"]},
-];
-let qi=0;
-function update(){ document.getElementById('coins').innerText=coins; document.getElementById('coinsTop').innerText=coins; document.getElementById('coins2').innerText=coins; localStorage.setItem('bigshow_coins',coins); }
-update();
-function show(id){ ['home','quiz','penalty','reward'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); if(id=='quiz') loadQ(); update(); }
-function loadQ(){ let cur=questions[qi%questions.length]; document.getElementById('qText').innerText=cur.q; let btns=document.querySelectorAll('#quiz .opt'); btns.forEach((b,i)=>{ b.innerText=['A. ','B. ','C. ','D. '][i]+cur.opts[i]; b.dataset.ans=cur.opts[i]; b.dataset.correct=cur.a; }); document.getElementById('qResult').innerText=''; qi++; }
-function buyCoins(n){ coins+=n; update(); alert('✅ '+n+' Coins added (Test Mode). For real payment we go connect Paystack next.'); }
-function answerQuiz(btn,ans){ if(coins<5){alert('No enough coins');return;} coins-=5; if(btn.dataset.ans===btn.dataset.correct){ coins+=8; document.getElementById('qResult').innerText='✅ CORRECT! +8 Coins. Balance: '+coins; document.getElementById('qResult').style.color='#22C55E'; } else { document.getElementById('qResult').innerText='❌ Wrong! Correct answer na '+btn.dataset.correct+'. You lost 5 Coins.'; document.getElementById('qResult').style.color='#EF4444'; } update(); setTimeout(loadQ,1500); }
-function playPenalty(pick){ if(coins<5){alert('No enough coins');return;} coins-=5; let sides=['Left','Center','Right']; let keeper=sides[Math.floor(Math.random()*3)]; if(pick!==keeper){ coins+=8; document.getElementById('pResult').innerHTML='<b style="color:#22C55E">⚽ GOAL! Keeper dive '+keeper+' • +8 Coins</b>'; } else { document.getElementById('pResult').innerHTML='<b style="color:#EF4444">🧤 SAVED! Keeper dive '+keeper+' • -5 Coins</b>'; } update(); }
-function claim(need){ let phone=document.getElementById('phone').value; if(!phone){ alert('Put your phone number first'); return; } if(coins>=need){ coins-=need; update(); document.getElementById('claimResult').innerHTML='✅ Request Received!<br>We go send your airtime to <b>'+phone+'</b> ('+document.getElementById('network').value+') soon. Screenshot this!'; } else { document.getElementById('claimResult').innerText='❌ You need '+need+' Coins. You get '+coins+' now. Go play more!'; } }
+let currentUser = localStorage.getItem('bta_current');
+let users = JSON.parse(localStorage.getItem('bta_users') || '{}');
+let diamonds=15, black=0, streak=0, lastGame='', reactionReady=false;
+let pendingDiamonds = 0;
+let playerHistory = JSON.parse(localStorage.getItem('bta_history') || '[]');
+let totalWins = 0;
+
+function saveUser(){
+  if(!currentUser) return;
+  users[currentUser] = {name:users[currentUser].name, pass:users[currentUser].pass, diamonds, black, streak, lastGame, wins: totalWins};
+  localStorage.setItem('bta_users', JSON.stringify(users));
+  localStorage.setItem('bta_current', currentUser);
+  localStorage.setItem('bta_history', JSON.stringify(playerHistory));
+}
+function signup(){
+  let name=document.getElementById('authName').value.trim();
+  let phone=document.getElementById('authPhone').value.trim();
+  let pass=document.getElementById('authPass').value.trim();
+  if(!name||!phone||!pass){ document.getElementById('authMsg').innerText='Fill all fields!'; return; }
+  if(users[phone]){ document.getElementById('authMsg').innerText='This phone don already sign up, click Login'; return; }
+  users[phone]={name, pass, diamonds:15, black:0, streak:0, lastGame:'', wins:0};
+  localStorage.setItem('bta_users', JSON.stringify(users));
+  currentUser=phone; playerHistory=[]; totalWins=0; loadUser(); enterApp();
+}
+function login(){
+  let phone=document.getElementById('authPhone').value.trim();
+  let pass=document.getElementById('authPass').value.trim();
+  if(users[phone] && users[phone].pass===pass){ currentUser=phone; loadUser(); enterApp(); }
+  else document.getElementById('authMsg').innerText='Wrong phone or PIN!';
+}
+function loadUser(){
+  let u=users[currentUser];
+  diamonds=u.diamonds; black=u.black; streak=u.streak; lastGame=u.lastGame||''; totalWins=u.wins||0;
+  document.getElementById('userName').innerText=u.name;
+  document.getElementById('authPhone').value=currentUser;
+}
+function enterApp(){
+  document.getElementById('auth').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  update(); show('home');
+}
+function logout(){ currentUser=null; localStorage.removeItem('bta_current'); document.getElementById('app').classList.add('hidden'); document.getElementById('auth').classList.remove('hidden'); }
+if(currentUser && users[currentUser]){ loadUser(); enterApp(); }
+
+function update(){
+  document.getElementById('diamonds').innerText=diamonds;
+  document.getElementById('dTop').innerText=diamonds;
+  document.getElementById('d2').innerText=diamonds;
+  document.getElementById('black').innerText=black;
+  document.getElementById('bTop').innerText=black;
+  document.getElementById('b2').innerText=black;
+  document.getElementById('streak').innerText=streak;
+  document.querySelectorAll('.streakVal').forEach(e=>e.innerText=streak);
+  saveUser(); updateLeaderboard();
+}
+function show(id){ ['home','penalty','spin','reaction','reward','leaderboard'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); if(id==='leaderboard') updateLeaderboard(); update(); }
+function checkStreak(game){ if(lastGame!=='' && lastGame!==game){ streak=0; } lastGame=game; }
+function winGame(game){
+  checkStreak(game); diamonds+=6; streak++; totalWins++;
+  if(streak>=20){ black+=1; streak=0; alert('🏆🏆 CONGRATS! 20 IN A ROW! You got 1 🖤 BLACK DIAMOND = ₦5,000!'); }
+  update();
+}
+function loseGame(game){ checkStreak(game); streak=0; update(); }
+
+// --- LEADERBOARD ---
+function getRanking(){
+  let arr = Object.keys(users).map(phone=>{
+    let u = users[phone];
+    return {phone, name:u.name, diamonds:u.diamonds||0, black:u.black||0, wins:u.wins||0};
+  });
+  arr.sort((a,b)=>{
+    if(b.black!==a.black) return b.black-a.black;
+    if(b.diamonds!==a.diamonds) return b.diamonds-a.diamonds;
+    return b.wins-a.wins;
+  });
+  return arr;
+}
+function updateLeaderboard(){
+  let rank = getRanking();
+  let list = document.getElementById('leaderList');
+  if(!list) return;
+  let html = '';
+  rank.slice(0,10).forEach((u,i)=>{
+    let medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1);
+    let cls = i===0?'leaderRow first':i===1?'leaderRow second':'leaderRow';
+    let isMe = u.phone===currentUser ? ' (YOU)' : '';
+    html += '<div class="'+cls+'"><b>'+medal+' '+u.name+isMe+'</b><span>🖤 '+u.black+' • 💎 '+u.diamonds+' • 🏆 '+u.wins+' wins</span></div>';
+  });
+  if(rank.length===0) html='<p style="text-align:center">No players yet. Be the first champion!</p>';
+  list.innerHTML = html;
+  let myIndex = rank.findIndex(u=>u.phone===currentUser);
+  let myRank = myIndex>=0 ? myIndex+1 : '-';
+  document.getElementById('myRank').innerText = myRank;
+  document.getElementById('myRank2').innerText = myRank;
+  document.getElementById('myName2').innerText = currentUser? users[currentUser].name : '';
+  document.getElementById('myD').innerText = diamonds;
+  document.getElementById('myB').innerText = black;
+  document.getElementById('myWins').innerText = totalWins;
+}
+
+function smartKeeper(){
+  if(playerHistory.length < 3){ let sides=['Left','Center','Right']; return sides[Math.floor(Math.random()*3)]; }
+  let last5 = playerHistory.slice(-5);
+  let count = {Left:0, Center:0, Right:0};
+  last5.forEach(p=>count[p]++);
+  let fav = 'Left'; if(count.Center > count[fav]) fav='Center'; if(count.Right > count[fav]) fav='Right';
+  document.getElementById('aiThink').innerText = 'AI don notice you like '+fav+' ('+count[fav]+'/5 last shots). E go try catch you!';
+  if(Math.random() < 0.7) return fav;
+  let sides=['Left','Center','Right']; return sides[Math.floor(Math.random()*3)];
+}
+function smartSpinAI(){
+  if(streak >= 5){ document.getElementById('aiSpin').innerText = 'AI don vex! You don win '+streak+' in a row, AI go hard now!'; return Math.floor(Math.random()*4)+7; }
+  else { document.getElementById('aiSpin').innerText = 'AI dey play normal...'; return Math.floor(Math.random()*10)+1; }
+}
+function playGame(game, pick){
+  if(diamonds<5){ alert('No enough Diamonds! Buy Diamonds'); return; }
+  diamonds-=5;
+  if(game==='A'){
+    let keeper = smartKeeper();
+    playerHistory.push(pick); if(playerHistory.length>20) playerHistory.shift();
+    if(pick!==keeper){ winGame(game); document.getElementById('pResult').innerHTML='<b style="color:#22C55E">⚽ GOAL! Keeper dive '+keeper+' • +6 💎 • Streak '+streak+'/20</b>'; }
+    else { loseGame(game); document.getElementById('pResult').innerHTML='<b style="color:#EF4444">🧤 SMART AI SAVED! Keeper dive '+keeper+' • -5 💎 • Streak Reset</b>'; }
+  }
+  if(game==='B'){
+    let you=Math.floor(Math.random()*10)+1; let ai=smartSpinAI();
+    if(you>ai){ winGame(game); document.getElementById('sResult').innerHTML='<b style="color:#22C55E">You: '+you+' vs AI: '+ai+' • YOU WIN +6 💎 • Streak '+streak+'/20</b>'; }
+    else if(you===ai){ diamonds+=5; document.getElementById('sResult').innerHTML='Draw! '+you+' vs '+ai+' • Your 5 💎 returned'; }
+    else { loseGame(game); document.getElementById('sResult').innerHTML='<b style="color:#EF4444">You: '+you+' vs AI: '+ai+' • AI WIN • -5 💎 • Streak Reset</b>'; }
+  }
+  update();
+}
+function startReaction(){
+  if(diamonds<5){ alert('No enough Diamonds! Buy Diamonds'); return; }
+  diamonds-=5; update();
+  document.getElementById('rResult').innerText='Wait... AI dey time you...';
+  reactionReady=false;
+  let waitTime = streak >= 5 ? 800 : Math.random()*2000+1000;
+  setTimeout(()=>{
+    reactionReady=true;
+    document.getElementById('rResult').innerText='⚽ TAP NOW! TAP NOW!';
+    setTimeout(()=>{ if(reactionReady){ reactionReady=false; loseGame('C'); document.getElementById('rResult').innerHTML='<b style="color:#EF4444">Too slow! AI faster than you! -5 💎 • Streak Reset</b>'; update(); } }, 1500);
+  }, waitTime);
+}
+function tapWin(){
+  if(!reactionReady) return;
+  reactionReady=false; winGame('C');
+  document.getElementById('rResult').innerHTML='<b style="color:#22C55E">⚡ FAST! +6 💎 • Streak '+streak+'/20</b>'; update();
+}
+function manualPay(amount, diamondsToGive){
+  let confirmPay = confirm('You transfer ₦'+amount+' to OPARA EMMANUEL ONYEMAECHI - Opay 810 372 8199? Click OK if you don send am.');
+  if(confirmPay){
+    pendingDiamonds = diamondsToGive;
+    alert('✅ Request sent! You go get '+diamondsToGive+' 💎 after BigShow confirm your transfer. Screenshot this.');
+    document.getElementById('adminMsg').innerText = 'Pending: '+diamondsToGive+' 💎 for user '+currentUser;
+  }
+}
+function adminApprove(){
+  let code = document.getElementById('adminCode').value;
+  if(code === 'RedMoon'){
+    if(pendingDiamonds > 0){ diamonds += pendingDiamonds; alert('✅ Approved! '+pendingDiamonds+' 💎 added'); pendingDiamonds = 0; update(); }
+    else alert('No pending payment');
+  } else alert('Wrong Admin Code!');
+}
+function claimDiamond(){
+  let phone=document.getElementById('phone').value;
+  if(!phone){ alert('Put phone number'); return; }
+  if(diamonds>=100){ diamonds-=100; update(); document.getElementById('claimResult').innerHTML='✅ 100 💎 claimed! We go send ₦500 Airtime to '+phone; }
+  else document.getElementById('claimResult').innerText='❌ You need 100 💎. You get '+diamonds;
+}
+function claimBlack(){
+  let phone=document.getElementById('phone').value;
+  if(!phone){ alert('Put phone number'); return; }
+  if(black>=1){ black-=1; update(); document.getElementById('claimResult').innerHTML='🏆 1 🖤 claimed! We go send ₦5,000 Airtime/Data to '+phone; }
+  else document.getElementById('claimResult').innerText='❌ You need 1 🖤. Win 20 in a row in ONE game.';
+}
 </script>
 </body>
 </html>
