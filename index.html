@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BigShow Play - Win Coins, Get Airtime</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Inter',sans-serif}
+body{margin:0;background:#070B14;color:#fff}
+.top{background:linear-gradient(90deg,#0EA5E9,#22C55E);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.top b{font-size:19px;letter-spacing:.5px}
+.top span{background:rgba(0,0,0,.25);padding:6px 12px;border-radius:20px;font-weight:800}
+.hero{margin:16px;background:linear-gradient(135deg,#111827,#1E3A8A,#065F46);border-radius:20px;padding:20px}
+.hero h1{margin:0;font-size:26px;line-height:1.1}
+.hero p{color:#CBD5E1;margin:8px 0 16px}
+.pill{display:inline-block;background:#FACC15;color:#000;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px}
+.card{margin:0 16px 14px;background:#111827;border:1px solid #1F2937;border-radius:18px;padding:16px}
+.row{display:flex;gap:10px}
+.stat{flex:1;background:#1F2937;border-radius:14px;padding:12px;text-align:center}
+.stat small{color:#94A3B8}
+.stat b{font-size:20px}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px}
+.green{background:#22C55E;color:#000}
+.blue{background:#3B82F6;color:#fff}
+.gold{background:#FACC15;color:#000}
+.dark{background:#1F2937;color:#fff;border:1px solid #374151}
+.opt{width:100%;padding:13px;margin:7px 0;background:#1F2937;color:#fff;border:1px solid #374151;border-radius:12px;text-align:left;font-size:15px}
+.hidden{display:none}
+.badge{font-size:11px;background:#22C55E;color:#000;padding:4px 8px;border-radius:20px;font-weight:800}
+.footer{text-align:center;color:#64748B;font-size:12px;padding:10px 20px 30px}
+.goal{font-size:55px;text-align:center;margin:5px}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #374151;background:#0B1220;color:#fff}
+</style>
+</head>
+<body>
+
+<div class="top"><b>⚽ BIGSHOW<span style="color:#FACC15">PLAY</span></b><span>💰 <span id="coinsTop">50</span> Coins</span></div>
+
+<!-- HOME -->
+<div id="home">
+  <div class="hero">
+    <span class="pill">🔥 LIVE • TRUSTED • FAST PAYOUT</span>
+    <h1>Play. Win Coins.<br>Get Airtime / Data.</h1>
+    <p>Play quiz or penalty, win coins and convert to real airtime for yourself.</p>
+    <div class="row">
+      <div class="stat"><small>Your Balance</small><br><b>💰 <span id="coins">50</span></b><br><small>Coins</small></div>
+      <div class="stat"><small>To Claim</small><br><b>100</b><br><small>= ₦500 Airtime</small></div>
+      <div class="stat"><small>Entry</small><br><b>5</b><br><small>Coins / Game</small></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <b>🎮 Choose Your Game</b>
+    <button class="btn green" onclick="show('quiz')">🧠 PLAY FOOTBALL QUIZ • 5 Coins</button>
+    <button class="btn blue" onclick="show('penalty')">⚽ PLAY PENALTY SHOOTOUT • 5 Coins</button>
+    <button class="btn gold" onclick="show('reward')">🎁 REWARD CENTER • Claim Airtime</button>
+  </div>
+
+  <div class="card">
+    <b>💳 Top Up Coins</b><br><small style="color:#94A3B8">Secure payment • Instant credit</small>
+    <div class="row" style="margin-top:10px">
+      <button class="btn dark" onclick="buyCoins(10)">10 Coins<br>₦100</button>
+      <button class="btn dark" onclick="buyCoins(50)">50 Coins<br>₦450</button>
+      <button class="btn dark" onclick="buyCoins(110)">110 Coins<br>₦900</button>
+    </div>
+    <p style="font-size:12px;color:#94A3B8;text-align:center">18+ Only • Play Responsibly • Terms Apply</p>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="card hidden">
+  <span class="badge">FOOTBALL QUIZ</span>
+  <h2 id="qText" style="margin:10px 0">Which country won World Cup 2022?</h2>
+  <button class="opt" onclick="answerQuiz(this,'Argentina')">A. Argentina</button>
+  <button class="opt" onclick="answerQuiz(this,'France')">B. France</button>
+  <button class="opt" onclick="answerQuiz(this,'Brazil')">C. Brazil</button>
+  <button class="opt" onclick="answerQuiz(this,'Morocco')">D. Morocco</button>
+  <p id="qResult"></p>
+  <button class="btn dark" onclick="show('home')">← Back Home</button>
+</div>
+
+<!-- PENALTY -->
+<div id="penalty" class="card hidden">
+  <span class="badge">PENALTY SHOOTOUT</span>
+  <h2 style="text-align:center">Beat The Keeper!</h2>
+  <div class="goal">🥅 🧤</div>
+  <p style="text-align:center;color:#94A3B8">Pick one side. If keeper no catch you, you score!</p>
+  <button class="btn blue" onclick="playPenalty('Left')">⬅ LEFT CORNER</button>
+  <button class="btn green" onclick="playPenalty('Center')">⬆ TOP CENTER</button>
+  <button class="btn blue" onclick="playPenalty('Right')">➡ RIGHT CORNER</button>
+  <p id="pResult" style="text-align:center"></p>
+  <button class="btn dark" onclick="show('home')">← Back Home</button>
+</div>
+
+<!-- REWARD -->
+<div id="reward" class="card hidden">
+  <span class="badge">REWARD CENTER</span>
+  <h2>Claim Your Airtime</h2>
+  <p>Balance: <b>💰 <span id="coins2">50</span> Coins</b></p>
+  <p style="color:#94A3B8">100 Coins = ₦500 Airtime / 1GB Data<br>200 Coins = ₦1,000 Airtime / 2GB Data</p>
+  <input id="phone" placeholder="Enter your phone number e.g 0803...">
+  <select id="network" style="width:100%;padding:13px;border-radius:12px;background:#0B1220;color:#fff;margin-top:10px;border:1px solid #374151">
+    <option>MTN</option><option>Glo</option><option>Airtel</option><option>9mobile</option>
+  </select>
+  <button class="btn gold" onclick="claim(100)">CLAIM ₦500 AIRTIME • 100 Coins</button>
+  <button class="btn green" onclick="claim(200)">CLAIM 1GB DATA • 200 Coins</button>
+  <p id="claimResult"></p>
+  <button class="btn dark" onclick="show('home')">← Back Home</button>
+</div>
+
+<div class="footer">© 2026 BigShowPlay • Made in Nigeria • Support: WhatsApp BigShow<br>Play responsibly. 18+ only.</div>
+
+<script>
+let coins = parseInt(localStorage.getItem('bigshow_coins') || '50');
+let questions = [
+  {q:"Which country won World Cup 2022?", a:"Argentina", opts:["Argentina","France","Brazil","Morocco"]},
+  {q:"Who is the all-time top scorer in UCL?", a:"Cristiano Ronaldo", opts:["Messi","Cristiano Ronaldo","Benzema","Lewandowski"]},
+  {q:"Which club is called The Blues?", a:"Chelsea", opts:["Arsenal","Chelsea","Man City","Liverpool"]},
+  {q:"How many players play for one team on pitch?", a:"11", opts:["9","10","11","12"]},
+];
+let qi=0;
+function update(){ document.getElementById('coins').innerText=coins; document.getElementById('coinsTop').innerText=coins; document.getElementById('coins2').innerText=coins; localStorage.setItem('bigshow_coins',coins); }
+update();
+function show(id){ ['home','quiz','penalty','reward'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); if(id=='quiz') loadQ(); update(); }
+function loadQ(){ let cur=questions[qi%questions.length]; document.getElementById('qText').innerText=cur.q; let btns=document.querySelectorAll('#quiz .opt'); btns.forEach((b,i)=>{ b.innerText=['A. ','B. ','C. ','D. '][i]+cur.opts[i]; b.dataset.ans=cur.opts[i]; b.dataset.correct=cur.a; }); document.getElementById('qResult').innerText=''; qi++; }
+function buyCoins(n){ coins+=n; update(); alert('✅ '+n+' Coins added (Test Mode). For real payment we go connect Paystack next.'); }
+function answerQuiz(btn,ans){ if(coins<5){alert('No enough coins');return;} coins-=5; if(btn.dataset.ans===btn.dataset.correct){ coins+=8; document.getElementById('qResult').innerText='✅ CORRECT! +8 Coins. Balance: '+coins; document.getElementById('qResult').style.color='#22C55E'; } else { document.getElementById('qResult').innerText='❌ Wrong! Correct answer na '+btn.dataset.correct+'. You lost 5 Coins.'; document.getElementById('qResult').style.color='#EF4444'; } update(); setTimeout(loadQ,1500); }
+function playPenalty(pick){ if(coins<5){alert('No enough coins');return;} coins-=5; let sides=['Left','Center','Right']; let keeper=sides[Math.floor(Math.random()*3)]; if(pick!==keeper){ coins+=8; document.getElementById('pResult').innerHTML='<b style="color:#22C55E">⚽ GOAL! Keeper dive '+keeper+' • +8 Coins</b>'; } else { document.getElementById('pResult').innerHTML='<b style="color:#EF4444">🧤 SAVED! Keeper dive '+keeper+' • -5 Coins</b>'; } update(); }
+function claim(need){ let phone=document.getElementById('phone').value; if(!phone){ alert('Put your phone number first'); return; } if(coins>=need){ coins-=need; update(); document.getElementById('claimResult').innerHTML='✅ Request Received!<br>We go send your airtime to <b>'+phone+'</b> ('+document.getElementById('network').value+') soon. Screenshot this!'; } else { document.getElementById('claimResult').innerText='❌ You need '+need+' Coins. You get '+coins+' now. Go play more!'; } }
+</script>
+</body>
+</html>
